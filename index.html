@@ -253,5 +253,23 @@ footer a{color:var(--brand)}
 <script src="data.js"></script>
 <script src="app.js?v=8"></script>
 <script src="support.js" data-app="Geography Bee" data-package="io.github.liybrary.geographybee"></script>
+<script>window.LIY_EXTRAS={pkg:'io.github.liybrary.geographybee',feedback:'https://github.com/LIYbrary/geography_bee/issues/new',prefixes:['geobee-'],
+  isHome:()=>!document.getElementById('home').classList.contains('hidden'),
+  back:()=>{const b=document.querySelector('#quiz:not(.hidden) #quit, #done:not(.hidden) #again');if(b){b.click();return true}return false},
+  mount:el=>document.querySelector('#home .more').after(el),
+  steps:[
+    {title:'Welcome to Geography Bee!',text:'A quick tour of the app. You can replay it any time from the For grown-ups card at the bottom.'},
+    {sel:'.cta',title:'Jump right in',text:'Start practice for a relaxed round, or try a timed bee round to feel what a real bee is like.'},
+    {sel:'#cats',title:'Pick a topic',text:'Capitals, flags, rivers, borders and more. Tap a topic to practise just that.'},
+    {sel:'.card.setup',title:'Set up your round',text:'Choose how hard, whether to tap an answer or type it, and how many questions.'},
+    {sel:'.card.review',title:'Second chance',text:'Questions you miss are saved here, so you can practise them again until you know them.'},
+    {sel:'#lx-card',title:'For grown-ups',text:'Tips, this tour, feedback and a backup to move progress to another device.'}],
+  tips:['Typing answers is harder than multiple choice, and closer to a real bee. Switch to it once you are ready.',
+    'Practise the missed questions in Second chance every few days. That is where the most learning happens.',
+    'Timed bee rounds build speed. Try to beat your best score shown at the top.',
+    'Short rounds of 10 questions every day work better than one long session a week.',
+    'Progress is saved on this device only. Use Save a backup to move it to another device.']};</script>
+<script src="extras.js"></script>
+
 </body>
 </html>
