@@ -66,6 +66,9 @@ button.primary{background:var(--brand);border-color:var(--brand);color:var(--on-
 .seg button{flex:1;min-width:0;min-height:44px;padding:8px 2px;border:0;border-radius:12px;background:transparent;font-size:.92rem}
 .seg button.sel{background:var(--brand);color:var(--on-brand);font-weight:700}
 #startPractice{margin-top:22px}
+.pickrow{display:flex;gap:8px;margin:0 0 12px}
+.pickrow button{border-radius:99px;padding:8px 18px;font-size:.92rem}
+#share{width:100%;border-radius:99px;min-height:56px;margin-bottom:10px;font-weight:750}
 .more{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;padding-top:32px}
 .review .actions{display:flex;gap:10px;flex-wrap:wrap}
 #reset{width:100%;color:var(--muted);background:transparent}
@@ -199,6 +202,7 @@ footer a{color:var(--brand)}
       <div class="layout">
         <div>
           <h2>Where to today?</h2>
+          <div class="pickrow"><button type="button" id="allCats">Select all</button><button type="button" id="noCats">Clear</button></div>
           <div class="grid" id="cats"></div>
         </div>
         <div class="card setup">
@@ -244,6 +248,7 @@ footer a{color:var(--brand)}
     <h2 id="doneTitle" tabindex="-1"></h2>
     <p id="doneText"></p>
     <ul id="doneMiss"></ul>
+    <button type="button" id="share">📣 Share my score</button>
     <button class="primary" id="again">Back to menu</button>
   </section>
 
@@ -251,7 +256,7 @@ footer a{color:var(--brand)}
 </main>
 <script src="countries.js"></script>
 <script src="data.js"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 <script src="support.js" data-app="Geography Bee" data-package="io.github.liybrary.geographybee"></script>
 <script>window.LIY_EXTRAS={pkg:'io.github.liybrary.geographybee',feedback:'https://github.com/LIYbrary/geography_bee/issues/new',prefixes:['geobee-'],
   isHome:()=>!document.getElementById('home').classList.contains('hidden'),

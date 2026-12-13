@@ -44,9 +44,13 @@ function renderHome() {
     .map(([v, label]) => `<div><b>${v}</b><span>${label}</span></div>`).join('');
   $('stStreak').textContent = '🔥 ' + S.streak; $('stBest').textContent = '🏆 ' + S.best;
   $('stStreak').title = 'Current streak'; $('stBest').title = 'Best streak';
+  $('stStreak').setAttribute('aria-label', `Current streak ${S.streak}`); $('stBest').setAttribute('aria-label', `Best streak ${S.best}`);
+  $('stStreak').setAttribute('role', 'img'); $('stBest').setAttribute('role', 'img');
 }
 $('cats').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.c;
   S.cats = S.cats.includes(k) ? S.cats.filter(x => x !== k) : [...S.cats, k]; if (!S.cats.length) S.cats = [k]; save(); renderHome() };
+$('allCats').onclick = () => { S.cats = Object.keys(BANK); save(); renderHome() };
+$('noCats').onclick = () => { S.cats = []; save(); renderHome() };
 $('levels').onclick = e => { const b = e.target.closest('button'); if (b) { S.level = +b.dataset.l; save(); renderHome() } };
 $('counts').onclick = e => { const b = e.target.closest('button'); if (b) { S.count = +b.dataset.n; save(); renderHome() } };
 $('styles').onclick = e => { const b = e.target.closest('button'); if (b) { S.style = b.dataset.s; save(); renderHome() } };
@@ -64,7 +68,7 @@ function pool() {
 // ---- Quiz ----
 let R, timerId;
 function start(mode, qs) {
-  if (!qs.length) { alert('No questions here yet.'); return }
+  if (!qs.length) { alert(S.cats.length ? 'No questions here yet.' : 'Pick at least one topic first.'); return }
   if (mode !== 'review') S.rounds++;
   R = { mode, qs: shuffle(S.count ? qs.slice(0, S.count) : qs), i: 0, score: 0, miss: [], style: mode === 'bee' ? 'type' : S.style };
   show('quiz'); ask();
@@ -151,9 +155,22 @@ function finish() {
   $('ring').style.setProperty('--p', pct * 100);
   $('doneText').textContent = R.miss.length ? 'Questions to review:' : 'No misses this round!';
   $('doneMiss').innerHTML = R.miss.map(q => `<li>${q.plain} — <b>${q.a}</b></li>`).join('');
+  $('share').textContent = '📣 Share my score';
   show('done'); $('doneTitle').focus({ preventScroll: true });
 }
 $('again').onclick = () => show('home');
+// Sharing leads outside the app, so a grown-up question comes first.
+$('share').onclick = async () => {
+  const x = 6 + Math.floor(Math.random() * 4), y = 6 + Math.floor(Math.random() * 4);
+  const reply = prompt(`Grown-ups: sharing opens another app. What is ${x} × ${y}?`);
+  if (reply === null || +reply.trim() !== x * y) return;
+  const url = location.origin + location.pathname;
+  const text = `I scored ${R.score}/${R.qs.length} on a Geography Bee ${R.mode === 'bee' ? 'timed round' : 'practice round'}. Can you beat it?`;
+  try {
+    if (navigator.share) await navigator.share({ title: 'Geography Bee', text, url });
+    else { await navigator.clipboard.writeText(`${text} ${url}`); $('share').textContent = 'Copied. Paste it in a message.' }
+  } catch (e) {}
+};
 
 function show(id) { ['home', 'quiz', 'done'].forEach(s => $(s).classList.toggle('hidden', s !== id)); document.body.classList.toggle('playing', id !== 'home'); if (id === 'home') renderHome(); scrollTo(0, 0) }
 renderHome();
