@@ -13,6 +13,7 @@
   const get = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
   const set = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
   const inPlayApp = get('liy-play-app') === '1'; // remembered by support.js
+  const TOURED = 'liy-toured-' + C.pkg; // one per app: the LIYbrary apps share a web origin
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   const css = document.createElement('style');
@@ -33,6 +34,7 @@
 .lx-tip{position:fixed;left:50%;translate:-50% 0;width:min(380px,calc(100% - 24px));background:#fff;color:#26344a;border-radius:18px;padding:16px;box-shadow:0 12px 40px #0006;pointer-events:auto;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .lx-tip h3{margin:0 0 6px;font-size:1.15rem}.lx-tip p{margin:0 0 12px}.lx-tip .lx-row{justify-content:space-between}
 .lx-n{color:#5d6475;font-size:.85rem}
+.lx-btn[hidden]{display:none}
 .lx-dlg :focus-visible,.lx-tip :focus-visible,.lx-card :focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.lx-hole{transition:none}}`;
   document.head.append(css);
@@ -77,7 +79,7 @@
     tourEl._off = () => removeEventListener('resize', show);
     show();
   }
-  function endTour() { set('liy-toured', '1'); if (tourEl) { tourEl._off(); tourEl.remove(); tourEl = null } }
+  function endTour() { set(TOURED, '1'); if (tourEl) { tourEl._off(); tourEl.remove(); tourEl = null } }
 
   /* ---------- grown-up check (outside links in a kids' app) ---------- */
   const dlg = document.createElement('dialog');
@@ -166,5 +168,5 @@
   }
 
   window.LIY_TOUR = tour;
-  if (get('liy-toured') !== '1' && C.isHome()) setTimeout(tour, 500);
+  if (get(TOURED) !== '1' && C.isHome()) setTimeout(tour, 500);
 })();
